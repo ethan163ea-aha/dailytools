@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>글자수 세기 - 공백 포함·제외, 바이트 계산 | 데일리툴즈</title>
+    <meta name="description" content="자소서, 리포트, 블로그 글자수를 공백 포함·공백 제외·바이트(한글 2바이트, UTF-8)로 바로 세어 드립니다. 글자수 제한 진행 막대 제공. 무료, 저장 안 함." />
+    <link rel="canonical" href="https://ethan163ea-aha.github.io/dailytools/char-counter/" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <p class="crumb"><a href="../">데일리툴즈</a></p>
+      <h1>글자수 세기</h1>
+
+      <textarea id="text" class="input" placeholder="여기에 글을 붙여넣거나 입력하세요" aria-label="글자수를 셀 글"></textarea>
+
+      <section id="limit" class="limit" aria-live="polite">
+        <div class="limit-row">
+          <strong id="limit-count" class="limit-count">0 / 500자</strong>
+          <span id="limit-note" class="limit-note">500자 남음</span>
+        </div>
+        <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+        <div class="chips" id="presets">
+          <button class="chip" data-limit="300">300자</button>
+          <button class="chip on" data-limit="500">500자</button>
+          <button class="chip" data-limit="1000">1,000자</button>
+          <button class="chip" data-limit="1500">1,500자</button>
+          <label class="chip custom">직접 <input id="custom" type="number" inputmode="numeric" min="1" value="500" aria-label="글자수 제한 직접 입력" /></label>
+        </div>
+        <div class="chips" id="basis">
+          <button class="chip on" data-basis="withSpaces">공백 포함 기준</button>
+          <button class="chip" data-basis="withoutSpaces">공백 제외 기준</button>
+        </div>
+      </section>
+
+      <dl class="stats">
+        <div class="stat"><dt>공백 포함</dt><dd><b data-k="withSpaces">0</b><span>자</span></dd></div>
+        <div class="stat"><dt>공백 제외</dt><dd><b data-k="withoutSpaces">0</b><span>자</span></dd></div>
+        <div class="stat"><dt>단어</dt><dd><b data-k="words">0</b><span>개</span></dd></div>
+        <div class="stat"><dt>줄</dt><dd><b data-k="lines">0</b><span>줄</span></dd></div>
+        <div class="stat"><dt>바이트 (한글 2)</dt><dd><b data-k="bytesKr">0</b><span>B</span></dd></div>
+        <div class="stat"><dt>바이트 (UTF-8)</dt><dd><b data-k="bytesUtf8">0</b><span>B</span></dd></div>
+      </dl>
+
+      <button id="clear" class="clear" disabled>모두 지우기</button>
+      <p class="note">입력한 글은 이 기기 안에서만 계산되고 어디에도 저장되거나 전송되지 않아요.</p>
+
+      <article class="guide">
+        <h2>사용 방법</h2>
+        <ol>
+          <li>위 입력칸에 글을 붙여넣거나 바로 입력하세요. 글자수가 즉시 계산됩니다.</li>
+          <li>제출처의 제한(예: 자소서 500자, 1,000자)을 고르면 남은 글자수와 초과 여부가 막대로 표시됩니다.</li>
+          <li>제출처가 공백을 빼고 센다면 <b>공백 제외 기준</b>을 누르세요.</li>
+        </ol>
+
+        <h2>공백 포함과 공백 제외, 무엇이 다른가요?</h2>
+        <p><b>공백 포함</b>은 띄어쓰기와 줄바꿈까지 모두 한 글자로 셉니다. <b>공백 제외</b>는 띄어쓰기, 탭, 줄바꿈을 빼고 실제 글자만 셉니다. 기업 자기소개서는 대부분 공백 포함 기준이지만, 제출 사이트마다 다르니 안내문을 꼭 확인하세요.</p>
+
+        <h2>바이트는 어떻게 계산하나요?</h2>
+        <p><b>한글 2바이트</b> 기준은 한글 등 영문이 아닌 글자를 2바이트, 영문·숫자·기호·공백을 1바이트로 셉니다. 일부 채용 사이트와 문자 메시지(SMS) 제한이 이 방식을 씁니다. <b>UTF-8</b> 기준은 한글 한 글자를 3바이트로 세는 인터넷 표준 방식입니다.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <h3>이모지는 몇 글자로 세나요?</h3>
+        <p>화면에 한 글자로 보이는 이모지(피부색이나 가족 이모지 포함)는 1글자로 셉니다.</p>
+        <h3>줄바꿈도 글자수에 들어가나요?</h3>
+        <p>공백 포함 기준에서는 줄바꿈 1개를 1글자로 셉니다. 공백 제외 기준에서는 빠집니다. 일부 사이트는 줄바꿈을 2글자로 세기도 하니, 아슬아슬하면 여유를 두세요.</p>
+        <h3>입력한 글이 저장되나요?</h3>
+        <p>아니요. 계산은 모두 브라우저 안에서 이루어지고, 서버로 전송하거나 저장하지 않습니다.</p>
+      </article>
+    </main>
+    <script type="module" src="/src/char-counter.ts"></script>
+  </body>
+</html>
